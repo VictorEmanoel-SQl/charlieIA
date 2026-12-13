@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "deep-agents-memory": {
+      "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
+      "computedHash": "eda666bdbd701fa509bc551a8e3d24c7fcc14f5ade5cd83d7fec874558af9b77",
+      "skillPath": "skills/.legacy/deep-agents-memory/SKILL.md",
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "game-ai": {
+      "commit": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+      "computedHash": "f8e19076e9f79447fc94b553c656d15e8461e21d896e7d22b53c45a18c6e6bc6",
+      "skillPath": "skills/disciplines/game-ai/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    },
+    "game-feel": {
+      "commit": "88cd631ecabee53d1a5d0bdb3e05bfab095249a8",
+      "computedHash": "7b028b48ac7ed34951296f0d0265283f097dff0a6165441caae6135c9b9d7a2d",
+      "skillPath": "skills/disciplines/game-feel/SKILL.md",
+      "source": "gamedev-skills/awesome-gamedev-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
