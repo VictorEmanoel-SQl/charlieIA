@@ -10,7 +10,7 @@ import { WorldScene, useEnvironmentSimulation, generateWorldObjects } from './wo
 import { Character, CHARACTER_ACTIONS } from './character/Character';
 import { INITIAL_ENVIRONMENT } from './world/environment';
 import { useMemoryInit, useNodes, memoryActions, NODE_KINDS } from './memory/useMemory';
-import { EnvironmentProvider, useEnvironment } from './world/EnvironmentContext';
+import { useEnvironment } from './world/EnvironmentContext';
 import {
   runDecisionCycle,
   formatUrgenciesForUI,
@@ -712,7 +712,6 @@ function App() {
       <ThoughtsLoader onThoughtsLoaded={setThoughts} />
       <ActionLogLoader onLogLoaded={setActionLog} />
 
-      <EnvironmentProvider>
         <div className="game-container">
           <Canvas
             camera={{ position: [0, 15, 20], fov: 60 }}
@@ -735,7 +734,6 @@ function App() {
             />
           </Canvas>
         </div>
-      </EnvironmentProvider>
 
       {/* UI Overlay */}
       <div className="ui-overlay">

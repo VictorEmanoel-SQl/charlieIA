@@ -4,6 +4,7 @@
  */
 
 import { createContext, useContext, useState, useEffect } from 'react';
+import { INITIAL_ENVIRONMENT } from './environment';
 
 const EnvironmentContext = createContext(null);
 
@@ -12,7 +13,7 @@ const EnvironmentContext = createContext(null);
  * Recebe o environment do hook e disponibiliza via context
  */
 export function EnvironmentProvider({ children }) {
-  const [environment, setEnvironment] = useState(null);
+  const [environment, setEnvironment] = useState(INITIAL_ENVIRONMENT);
 
   return (
     <EnvironmentContext.Provider value={{ environment, setEnvironment }}>
