@@ -238,7 +238,7 @@ export function calculateAllUrgencies(context) {
  */
 export function isActionEligible(action, context) {
   const {
-    needs, time, world, characterState,
+    needs, time, world, memory, characterState,
   } = context;
 
   // Regras duras (in elegível = false)
@@ -771,7 +771,11 @@ export async function runDecisionCycle(characterState, worldObjects, environment
   }
 
   // 7. Executar ação
-  const executionResult = await executeAction(choice.action, context, callbacks);
+  const executionResult = await executeAction(choice.action, context, {
+  ...callbacks,
+  worldObjects,
+  characterState,
+});
 
   return {
     thoughtId,

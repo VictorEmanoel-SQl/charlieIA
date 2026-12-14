@@ -124,6 +124,20 @@ export function getEngine() {
   return engine;
 }
 
+function prepareMessages(messages) {
+  const systemMessages = messages
+    .filter(message => message.role === 'system')
+    .map(message => message.content);
+
+  return [
+    {
+      role: 'system',
+      content: [SYSTEM_PROMPT, ...systemMessages].join('\n\n'),
+    },
+    ...messages.filter(message => message.role !== 'system'),
+  ];
+}
+
 /**
  * Gera resposta completa (não streaming)
  * @param {Array} messages - Mensagens no formato OpenAI
@@ -134,10 +148,7 @@ export async function generate(messages, options = {}) {
   const eng = getEngine();
 
   const completion = await eng.chat.completions.create({
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      ...messages,
-    ],
+    messages: prepareMessages(messages),
     ...GENERATION_CONFIG,
     ...options,
   });
@@ -156,10 +167,7 @@ export async function generateStream(messages, onChunk, options = {}) {
   const eng = getEngine();
 
   const stream = await eng.chat.completions.create({
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      ...messages,
-    ],
+messages: prepareMessages(messages),
     ...GENERATION_CONFIG,
     ...options,
     stream: true,

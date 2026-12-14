@@ -250,6 +250,9 @@ export function useChatHistory(limit = 50) {
  * Actions para criar nós/arestas (não reativos, para uso em callbacks)
  */
 export const memoryActions = {
+  getNodesByKind,
+  addNode,
+  addEdge,
   addNode,
   addEdge,
   addInfluence,

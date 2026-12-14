@@ -6,7 +6,8 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { WorldScene, useEnvironmentSimulation, generateWorldObjects } from './world/World';
+import { WorldScene, useEnvironmentSimulation } from './world/World';
+import { generateWorldObjects } from './world/worldObjects';
 import { Character, CHARACTER_ACTIONS } from './character/Character';
 import { INITIAL_ENVIRONMENT } from './world/environment';
 import { useMemoryInit, useNodes, memoryActions, NODE_KINDS } from './memory/useMemory';
@@ -337,6 +338,22 @@ function App() {
     };
   }, [characterPosition, isCharacterMoving, isCharacterSleeping, characterAction]);
 
+  // ===== MOVIMENTO =====
+  const moveCharacterTo = useCallback((targetPos, action = 'go_to') => {
+    setCharacterTarget(targetPos);
+    setIsCharacterMoving(true);
+    setCharacterAction(action);
+
+    const logEntry = {
+      id: `log_${Date.now()}`,
+      timestamp: Date.now(),
+      type: 'movement',
+      action,
+      target: targetPos,
+    };
+    setActionLog((prev) => [logEntry, ...prev].slice(0, 50));
+  }, []);
+
   const decisionCallbacks = useRef({
     setWorldObjects,
     moveCharacterTo,
@@ -611,21 +628,6 @@ function App() {
     }, ...prev].slice(0, 50));
   }, [worldObjects, characterAction]);
 
-  // ===== MOVIMENTO =====
-  const moveCharacterTo = useCallback((targetPos, action = 'go_to') => {
-    setCharacterTarget(targetPos);
-    setIsCharacterMoving(true);
-    setCharacterAction(action);
-
-    const logEntry = {
-      id: `log_${Date.now()}`,
-      timestamp: Date.now(),
-      type: 'movement',
-      action,
-      target: targetPos,
-    };
-    setActionLog((prev) => [logEntry, ...prev].slice(0, 50));
-  }, []);
 
   const handleCharacterArrive = useCallback(async () => {
     const arrivedAction = characterAction;

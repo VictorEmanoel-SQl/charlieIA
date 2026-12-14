@@ -72,7 +72,9 @@ export async function searchWikipedia(title) {
 export async function searchWikipediaTitles(query, limit = 5) {
   try {
     const encoded = encodeURIComponent(query);
-    const response = await fetch(`${WIKIPEDIA_SEARCH}${encoded}&srlimit=${limit}&format=json`);
+    const response = await fetch(
+  `${WIKIPEDIA_SEARCH}${encoded}&srlimit=${limit}&format=json&origin=*`
+);
     const data = await response.json();
     return data.query?.search?.map(r => r.title) || [];
   } catch (err) {

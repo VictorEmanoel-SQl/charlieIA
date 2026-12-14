@@ -3,8 +3,8 @@
  * Animações, pathfinding simples, sistema "alcançar e olhar"
  * Placeholder: cápsula com olhos até ter o .glb exportado
  */
-
-import { useRef, useState, useEffect, useFrame } from 'react';
+import { useRef, useState, useEffect } from 'react';
+import { useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations } from '@react-three/drei';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
