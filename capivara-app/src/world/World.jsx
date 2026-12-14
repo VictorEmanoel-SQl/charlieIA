@@ -403,11 +403,11 @@ export function WorldScene({
   onObjectInteract, 
   characterPosition 
 }) {
-  const isNight = isNight(environment.hour);
+  const isNightTime = isNight(environment.hour);
   
   return (
     <>
-      <Sky lightFactor={environment.light} hour={environment.hour} isNight={isNight} />
+      <Sky lightFactor={environment.light} hour={environment.hour} isNight={isNightTime} />
       <SceneLights environment={environment} />
       
       {/* Terreno principal */}
@@ -423,7 +423,7 @@ export function WorldScene({
             key={obj.id}
             object={obj}
             onInteract={onObjectInteract}
-            isNight={isNight(environment.hour)}
+            isNight={isNightTime}
           />
         ))}
       </group>
@@ -479,11 +479,14 @@ export function WorldScene({
 
 export function useEnvironmentSimulation(initialEnv = INITIAL_ENVIRONMENT) {
   const [environment, setEnvironment] = useState(initialEnv);
-  
-  useFrame(() => {
+  const elapsedRef = useRef(1);
+
+  useFrame((_, delta) => {
     const now = new Date();
     const realHour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
-    
+    elapsedRef.current += delta;
+    if (elapsedRef.current < 1) return;
+      elapsedRef.current = 0;
     // Calcular light factor baseado na hora real (6h = 0, 18h = 1)
     let lightFactor;
     if (realHour >= 6 && realHour <= 18) {
